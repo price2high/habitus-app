@@ -1,0 +1,745 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HABITUS — 6-Month Mindset & Distinction Journey</title>
+  <meta name="description" content="Habitus is a 6-month progressive journey to build the habit of wealth, baseline security, vocal authority, and authentic style.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- FULL-SCREEN AUTHENTICATION GATEWAY (FOR UNAUTHENTICATED USERS) -->
+  <div id="auth-gateway-screen" class="auth-gateway">
+    <div class="auth-card-container">
+      <div class="auth-brand-header">
+        <div class="brand-symbol" style="width: 56px; height: 56px; font-size: 2rem;">H</div>
+        <div>
+          <h1 class="brand-title" style="font-size: 2.4rem;">HABITUS</h1>
+          <div class="brand-subtitle">The 6-Month Habit of Wealth Journey</div>
+        </div>
+      </div>
+
+      <div class="auth-hero-preview">
+        <img src="assets/hero.jpg" onerror="this.src='https://images.pexels.com/photos/5384445/pexels-photo-5384445.jpeg?auto=compress&cs=tinysrgb&w=800'" alt="Habitus African American Male Portrait">
+        <div class="auth-hero-overlay">
+          <p class="auth-quote">"Wealth is a mental habit before it ever touches what you wear. Create your account to unlock your 6-month transformation."</p>
+        </div>
+      </div>
+
+      <!-- Auth Form Box -->
+      <div class="auth-form-box">
+        <div class="auth-tab-group">
+          <button class="auth-tab-btn active" id="tab-btn-signup">Create Account</button>
+          <button class="auth-tab-btn" id="tab-btn-login">Sign In</button>
+        </div>
+
+        <!-- Sign Up Form -->
+        <div id="form-signup-block">
+          <h3 style="font-family: var(--font-serif); font-size: 1.6rem; color: var(--accent-gold-bright); margin-bottom: 6px;">Begin Your Journey</h3>
+          <p style="color: var(--text-secondary); font-size: 0.88rem; margin-bottom: 20px;">
+            Sign up to access Day 1 and unlock your 180-day habitus practices.
+          </p>
+          
+          <div style="display: flex; flex-direction: column; gap: 14px; margin-bottom: 20px;">
+            <div>
+              <label style="display: block; font-size: 0.8rem; color: var(--text-secondary); margin-bottom: 4px;">Full Name / Preferred Title</label>
+              <input type="text" id="gateway-signup-name" style="width: 100%; padding: 12px; background: var(--bg-surface); border: 1px solid var(--border-subtle); border-radius: var(--radius-md); color: var(--text-primary); font-family: var(--font-sans);" placeholder="e.g. Marcus Vance">
+            </div>
+            <div>
+              <label style="display: block; font-size: 0.8rem; color: var(--text-secondary); margin-bottom: 4px;">Email Address</label>
+              <input type="email" id="gateway-signup-email" style="width: 100%; padding: 12px; background: var(--bg-surface); border: 1px solid var(--border-subtle); border-radius: var(--radius-md); color: var(--text-primary); font-family: var(--font-sans);" placeholder="marcus@example.com">
+            </div>
+            <div>
+              <label style="display: block; font-size: 0.8rem; color: var(--text-secondary); margin-bottom: 4px;">Create Password</label>
+              <input type="password" id="gateway-signup-pass" style="width: 100%; padding: 12px; background: var(--bg-surface); border: 1px solid var(--border-subtle); border-radius: var(--radius-md); color: var(--text-primary); font-family: var(--font-sans);" placeholder="••••••••">
+            </div>
+          </div>
+
+          <button class="btn btn-gold" id="btn-gateway-signup" style="width: 100%; padding: 16px; font-size: 1rem;">
+            Create Account & Unlock Day 1
+          </button>
+        </div>
+
+        <!-- Log In Form -->
+        <div id="form-login-block" style="display: none;">
+          <h3 style="font-family: var(--font-serif); font-size: 1.6rem; color: var(--accent-gold-bright); margin-bottom: 6px;">Welcome Back</h3>
+          <p style="color: var(--text-secondary); font-size: 0.88rem; margin-bottom: 20px;">
+            Sign in to continue your 6-month habitus progression.
+          </p>
+
+          <div style="display: flex; flex-direction: column; gap: 14px; margin-bottom: 20px;">
+            <div>
+              <label style="display: block; font-size: 0.8rem; color: var(--text-secondary); margin-bottom: 4px;">Email or Username</label>
+              <input type="email" id="gateway-login-email" style="width: 100%; padding: 12px; background: var(--bg-surface); border: 1px solid var(--border-subtle); border-radius: var(--radius-md); color: var(--text-primary); font-family: var(--font-sans);" placeholder="marcus@example.com">
+            </div>
+            <div>
+              <label style="display: block; font-size: 0.8rem; color: var(--text-secondary); margin-bottom: 4px;">Password</label>
+              <input type="password" id="gateway-login-pass" style="width: 100%; padding: 12px; background: var(--bg-surface); border: 1px solid var(--border-subtle); border-radius: var(--radius-md); color: var(--text-primary); font-family: var(--font-sans);" placeholder="••••••••">
+            </div>
+          </div>
+
+          <button class="btn btn-gold" id="btn-gateway-login" style="width: 100%; padding: 16px; font-size: 1rem;">
+            Sign In & Access Lessons
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- MAIN APPLICATION (ONLY ACCESSIBLE ONCE SIGNED IN) -->
+  <div id="main-app-screen" class="app-container" style="display: none;">
+    <!-- Header -->
+    <header class="app-header">
+      <div class="brand-section">
+        <div class="brand-symbol">H</div>
+        <div>
+          <h1 class="brand-title">HABITUS</h1>
+          <div class="brand-subtitle">The 6-Month Habit of Wealth Journey</div>
+        </div>
+      </div>
+
+      <div class="status-badges">
+        <div class="badge badge-gold">
+          <span class="dot"></span>
+          <span id="streak-count">Day 1 of 180 • 1-Day Streak</span>
+        </div>
+        <!-- MEMBER DISPLAY BADGE -->
+        <div class="badge" id="user-profile-badge">
+          <span id="user-display-name">👤 Member Profile</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Navigation Tabs -->
+    <nav class="app-nav">
+      <button class="nav-tab active" data-tab="daily-lessons">
+        <span>🧠</span> Daily Lessons
+      </button>
+      <button class="nav-tab" data-tab="sociological-codex">
+        <span>📚</span> Sociological Codex
+      </button>
+      <button class="nav-tab" data-tab="social-curation">
+        <span>📱</span> Social Studio
+      </button>
+      <button class="nav-tab" data-tab="reflective-journal">
+        <span>📓</span> Journal
+      </button>
+      <button class="nav-tab" data-tab="elevate-look">
+        <span>✨</span> Style & Confidence
+      </button>
+      <button class="nav-tab" data-tab="wardrobe-cleanup">
+        <span>🏛️</span> Wealth Audit
+      </button>
+      <button class="nav-tab" data-tab="capsule-builder">
+        <span>⚜️</span> Signature Curator
+      </button>
+      <button class="nav-tab" data-tab="taste-matrix">
+        <span>📊</span> Taste Matrix
+      </button>
+      <button class="nav-tab" id="nav-tab-account-settings" style="margin-left: auto; border-color: var(--accent-gold-bright); color: var(--accent-gold-bright);">
+        <span>⚙️</span> Account Settings
+      </button>
+    </nav>
+
+    <!-- VIEW 1: MENTAL HABITUS & 6-MONTH LESSONS -->
+    <section id="daily-lessons" class="view-section active">
+      <div class="hero-banner">
+        <div class="hero-image-container">
+          <img src="assets/hero.jpg" onerror="this.src='https://images.pexels.com/photos/5384445/pexels-photo-5384445.jpeg?auto=compress&cs=tinysrgb&w=1200'" alt="Habitus African American Male Portrait">
+          <div class="hero-image-overlay"></div>
+        </div>
+        <div class="hero-content">
+          <div class="hero-tag" id="journey-phase-tag">Month 1 • Internal Security & Carriage</div>
+          <h2 class="hero-title" id="featured-title">Habitus is Built Day by Day</h2>
+          <p class="hero-description" id="featured-quote">"Wealth is a mental habit before it ever touches what you wear. Click any lesson title to expand the full essay & study resources."</p>
+          <div class="hero-cta-group">
+            <button class="btn btn-gold" id="btn-start-today-challenge">Take Today's Practice</button>
+            <button class="btn btn-outline" id="btn-open-journal">Reflective Journal</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Month Phase Selector Bar -->
+      <div style="display: flex; gap: 8px; margin-bottom: 24px; overflow-x: auto; padding-bottom: 8px;" id="month-phase-bar">
+        <!-- Injected via JS -->
+      </div>
+
+      <div class="section-header">
+        <div>
+          <h3 class="section-title" id="phase-section-title">Month 1: Internal Security & Carriage</h3>
+          <p class="section-subtitle" id="phase-section-subtitle">Click any lesson title to expand the full essay, book excerpts, and video masterclasses</p>
+        </div>
+        <div style="font-size: 0.88rem; color: var(--accent-gold); font-weight: 600;" id="journey-progress-text">
+          Progress: 1 / 180 Days Completed
+        </div>
+      </div>
+
+      <div class="lessons-grid" id="lessons-grid">
+        <!-- Injected via JavaScript as Compact Cards -->
+      </div>
+    </section>
+
+    <!-- VIEW: SOCIOLOGICAL CODEX & LITERATURE LIBRARY -->
+    <section id="sociological-codex" class="view-section">
+      <div class="section-header">
+        <div>
+          <h3 class="section-title">📚 Sociological Codex & Literature Library</h3>
+          <p class="section-subtitle">Grounded in the 5 foundational works of sociology, economics, consumption, and performance in your folder.</p>
+        </div>
+      </div>
+
+      <!-- Book Filter Pills -->
+      <div class="codex-filter-bar" id="codex-filter-bar">
+        <button class="codex-filter-pill active" data-author="all">All Literature Works (9 Works)</button>
+        <button class="codex-filter-pill" data-author="carnegie">Dale Carnegie (Influence & Frame)</button>
+        <button class="codex-filter-pill" data-author="rohn">Jim Rohn (Wealth & Life Philosophy)</button>
+        <button class="codex-filter-pill" data-author="bourdieu">Pierre Bourdieu (Habitus)</button>
+        <button class="codex-filter-pill" data-author="veblen">Thorstein Veblen (Leisure Class)</button>
+        <button class="codex-filter-pill" data-author="goffman">Erving Goffman (Presentation of Self)</button>
+        <button class="codex-filter-pill" data-author="douglas">Mary Douglas (World of Goods)</button>
+        <button class="codex-filter-pill" data-author="shipler">David K. Shipler (Working Poor)</button>
+      </div>
+
+      <!-- Codex Grid Container -->
+      <div class="codex-grid" id="codex-grid">
+        <!-- Injected dynamically via JavaScript -->
+      </div>
+    </section>
+
+    <!-- VIEW 2: SOCIAL MEDIA CURATION & STORY STUDIO -->
+    <section id="social-curation" class="view-section">
+      <div class="section-header">
+        <div>
+          <h3 class="section-title">📱 Social Media Curation & Story Card Studio</h3>
+          <p class="section-subtitle">Curate your daily habitus lessons into high-status, dignified social graphics for Instagram Stories, LinkedIn, and Twitter</p>
+        </div>
+      </div>
+
+      <div class="scanner-layout">
+        <!-- Live Story Card Preview (Drives New Visitors to Sign Up / Log In) -->
+        <div>
+          <div style="font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.15em; color: var(--accent-gold); margin-bottom: 12px; font-weight: 700; text-align: center;">
+            📱 9:16 Story Graphic Preview
+          </div>
+
+          <div class="social-card-preview" id="social-card-export">
+            <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border-subtle); padding-bottom: 12px;">
+              <div style="display: flex; align-items: center; gap: 8px;">
+                <div class="brand-symbol" style="width: 28px; height: 28px; font-size: 0.9rem;">H</div>
+                <span style="font-family: var(--font-serif); font-size: 1rem; letter-spacing: 0.1em; color: var(--accent-gold-bright);">HABITUS</span>
+              </div>
+              <span style="font-size: 0.7rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.15em;" id="social-card-day">DAY 01 • LESSON</span>
+            </div>
+
+            <div style="margin: 20px 0;">
+              <div style="font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.2em; color: var(--accent-gold); margin-bottom: 8px;" id="social-card-pillar">INTERNAL SECURITY</div>
+              <h3 style="font-family: var(--font-serif); font-size: 1.4rem; color: var(--text-primary); line-height: 1.25; margin-bottom: 12px;" id="social-card-title">
+                The Baseline Security Mindset
+              </h3>
+              <div style="font-style: italic; color: var(--accent-gold-bright); font-size: 0.92rem; line-height: 1.4; padding-left: 10px; border-left: 2px solid var(--accent-gold);" id="social-card-quote">
+                "Wealth is not what you show; it is the internal certainty that you have nothing to prove."
+              </div>
+
+              <!-- Sign Up Link Badge for New Visitors -->
+              <div class="social-card-link-badge" id="social-card-app-link">
+                🔒 habitus.app &bull; Sign Up to Access Essay
+              </div>
+            </div>
+
+            <div style="border-top: 1px solid var(--border-subtle); padding-top: 12px; display: flex; justify-content: space-between; align-items: center;">
+              <span style="font-size: 0.75rem; color: var(--text-secondary);" id="social-card-user">Curated by Marcus Vance</span>
+              <span style="font-size: 0.65rem; color: var(--text-muted);">HABITUS APP</span>
+            </div>
+
+            <div class="social-card-watermark">H</div>
+          </div>
+        </div>
+
+        <!-- Social Media Studio Controls -->
+        <div class="analysis-results-card">
+          <h4 style="font-family: var(--font-serif); font-size: 1.5rem; color: var(--accent-gold-bright); margin-bottom: 6px;">
+            ✨ Instagram Story & Digital Brand Curator
+          </h4>
+          <p style="color: var(--text-secondary); font-size: 0.88rem; margin-bottom: 20px;">
+            Select any completed lesson to share directly to Instagram Stories. The link on your story drives new visitors to sign up or log in to unlock the full essay!
+          </p>
+
+          <div style="display: flex; flex-direction: column; gap: 16px; margin-bottom: 20px;">
+            <div>
+              <label style="display: block; font-size: 0.8rem; color: var(--text-secondary); margin-bottom: 6px;">Select Lesson to Share</label>
+              <select id="social-lesson-select" style="width: 100%; padding: 12px; background: var(--bg-surface); border: 1px solid var(--border-subtle); border-radius: var(--radius-md); color: var(--text-primary); font-family: var(--font-sans);">
+                <!-- Injected via JS -->
+              </select>
+            </div>
+
+            <div>
+              <label style="display: block; font-size: 0.8rem; color: var(--text-secondary); margin-bottom: 6px;">Curated Caption for Instagram / LinkedIn</label>
+              <textarea id="social-caption-text" style="width: 100%; height: 110px; padding: 12px; background: var(--bg-surface); border: 1px solid var(--border-subtle); border-radius: var(--radius-md); color: var(--text-primary); font-family: var(--font-sans); font-size: 0.88rem; resize: none;" readonly></textarea>
+            </div>
+          </div>
+
+          <div style="display: flex; flex-direction: column; gap: 12px;">
+            <button class="btn btn-gold" id="btn-share-instagram-story" style="width: 100%;">
+              📲 Share Direct to Instagram Story (Auth Gateway Link)
+            </button>
+            <button class="btn btn-outline" id="btn-copy-social-caption" style="width: 100%;">
+              📋 Copy High-Status Caption Text
+            </button>
+            <button class="btn btn-outline" id="btn-download-story-card" style="width: 100%;">
+              📸 Export 9:16 Story Card Image
+            </button>
+          </div>
+
+          <div style="background: var(--bg-surface); padding: 16px; border-radius: var(--radius-md); border: 1px solid var(--border-subtle); margin-top: 20px;">
+            <div style="font-weight: 600; font-size: 0.85rem; color: var(--accent-gold); margin-bottom: 4px;">🔒 Strict Auth Gateway Protection</div>
+            <div style="font-size: 0.82rem; color: var(--text-secondary);">
+              "Anyone who clicks your Instagram Story link is routed to the HABITUS Sign Up & Log In gateway. They must create an account to read the essay."
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 3: DEDICATED REACTIVE REFLECTIVE JOURNAL -->
+    <section id="reflective-journal" class="view-section">
+      <div class="section-header">
+        <div>
+          <h3 class="section-title">My Distinction Journal & Style Reflection Log</h3>
+          <p class="section-subtitle">A safe, private sanctuary to record your personal breakthroughs in style elevation, posture, and mental habitus</p>
+        </div>
+      </div>
+
+      <div class="cleanup-grid">
+        <!-- New Entry Composer -->
+        <div class="checklist-container">
+          <h4 style="font-family: var(--font-serif); font-size: 1.4rem; color: var(--accent-gold-bright); margin-bottom: 16px;">
+            ✍️ Record New Reflection
+          </h4>
+
+          <div style="display: flex; flex-direction: column; gap: 16px; margin-bottom: 20px;">
+            <div>
+              <label style="display: block; font-size: 0.82rem; color: var(--text-secondary); margin-bottom: 6px;">Reflection Category Tag</label>
+              <select id="journal-tag-select" style="width: 100%; padding: 12px; background: var(--bg-surface); border: 1px solid var(--border-subtle); border-radius: var(--radius-md); color: var(--text-primary); font-family: var(--font-sans);">
+                <option value="✨ Style & Fit Elevation">✨ Style & Fit Elevation</option>
+                <option value="🦁 Posture & Room Entry">🦁 Posture & Room Entry</option>
+                <option value="💰 Capital Stewardship">💰 Capital Stewardship</option>
+                <option value="🎙️ Vocal Presence & Silence">🎙️ Vocal Presence & Silence</option>
+                <option value="🛡️ Unshakeable Composure">🛡️ Unshakeable Composure</option>
+              </select>
+            </div>
+
+            <div>
+              <label style="display: block; font-size: 0.82rem; color: var(--text-secondary); margin-bottom: 6px;">Reflection Title</label>
+              <input type="text" id="journal-entry-title" style="width: 100%; padding: 12px; background: var(--bg-surface); border: 1px solid var(--border-subtle); border-radius: var(--radius-md); color: var(--text-primary); font-family: var(--font-sans);" placeholder="e.g. Wearing Tailored Jacquard with Complete Conviction">
+            </div>
+
+            <div>
+              <label style="display: block; font-size: 0.82rem; color: var(--text-secondary); margin-bottom: 6px;">Private Thoughts & Breakthroughs</label>
+              <textarea id="journal-entry-body" style="width: 100%; height: 160px; padding: 14px; background: var(--bg-surface); border: 1px solid var(--border-subtle); border-radius: var(--radius-md); color: var(--text-primary); font-family: var(--font-sans); resize: none;" placeholder="Write freely about how you carried yourself today, how your outfit elevated your confidence, or how you maintained baseline security..."></textarea>
+            </div>
+          </div>
+
+          <button class="btn btn-gold" id="btn-save-new-reflection" style="width: 100%;">
+            💾 Save Private Reflection
+          </button>
+        </div>
+
+        <!-- Reflection Entries List -->
+        <div>
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px;">
+            <h4 style="font-family: var(--font-serif); font-size: 1.4rem; color: var(--text-primary);">
+              📜 Saved Journal Logs
+            </h4>
+            <span style="font-size: 0.8rem; color: var(--text-muted);" id="journal-entry-count">0 Entries</span>
+          </div>
+
+          <div id="journal-entries-list" style="display: flex; flex-direction: column; gap: 16px;">
+            <!-- Injected via JavaScript -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 4: STYLE & CONFIDENCE EVALUATOR -->
+    <section id="elevate-look" class="view-section">
+      <div class="section-header">
+        <div>
+          <h3 class="section-title">Style Confidence & Presence Evaluator</h3>
+          <p class="section-subtitle">Whether minimalist or bold maximalist, evaluate how your outfit elevates your pride, fit drape, and physical posture</p>
+        </div>
+      </div>
+
+      <div class="scanner-layout">
+        <div class="upload-box" id="drop-zone">
+          <input type="file" id="file-input" accept="image/*" style="display: none;">
+          <div class="upload-icon">📸</div>
+          <h4 style="font-family: var(--font-serif); font-size: 1.4rem; margin-bottom: 8px;">Upload or Capture Outfit Photo</h4>
+          <p style="color: var(--text-secondary); font-size: 0.9rem; margin-bottom: 20px; max-width: 340px;">
+            Evaluate how your outfit aligns with your internal posture and self-expression.
+          </p>
+          <div style="display: flex; gap: 12px;">
+            <button class="btn btn-gold" id="btn-browse-file">Browse Photo</button>
+            <button class="btn btn-outline" id="btn-sim-camera">Simulate Camera</button>
+          </div>
+        </div>
+
+        <div class="analysis-results-card" id="analysis-card">
+          <div class="score-header">
+            <div>
+              <div style="font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.15em; color: var(--accent-gold);">Presence & Pride Audit</div>
+              <h4 style="font-family: var(--font-serif); font-size: 1.5rem; color: var(--text-primary);" id="audit-status-title">Authentic Distinction: High</h4>
+            </div>
+            <div class="score-circle">
+              <span class="score-number" id="audit-score-num">96</span>
+              <span class="score-label">INDEX</span>
+            </div>
+          </div>
+
+          <div class="metrics-list">
+            <div class="metric-item">
+              <div class="metric-header">
+                <span>Authenticity & Conviction Score</span>
+                <strong id="val-logo">98% (Unapologetic Pride)</strong>
+              </div>
+              <div class="progress-bar-bg"><div class="progress-bar-fill" id="bar-logo" style="width: 98%;"></div></div>
+            </div>
+
+            <div class="metric-item">
+              <div class="metric-header">
+                <span>Fit Precision & Drape Dignity</span>
+                <strong id="val-fabric">94% (Bespoke Tailoring)</strong>
+              </div>
+              <div class="progress-bar-bg"><div class="progress-bar-fill" id="bar-fabric" style="width: 94%;"></div></div>
+            </div>
+
+            <div class="metric-item">
+              <div class="metric-header">
+                <span>Physical Carriage & Presence Harmony</span>
+                <strong id="val-silhouette">96% (Relaxed Symmetry)</strong>
+              </div>
+              <div class="progress-bar-bg"><div class="progress-bar-fill" id="bar-silhouette" style="width: 96%;"></div></div>
+            </div>
+          </div>
+
+          <h5 style="font-family: var(--font-serif); font-size: 1.2rem; color: var(--accent-gold-bright); margin-bottom: 12px;">3 Strategic Elevation Steps</h5>
+          <div class="elevation-steps" id="elevation-steps-list">
+            <!-- Injected via JavaScript -->
+          </div>
+        </div>
+      </div>
+
+      <div class="section-header" style="margin-top: 40px;">
+        <div>
+          <h3 class="section-title">Style Archetypes: Expressing Distinction with Pride</h3>
+          <p class="section-subtitle">From bold maximalist tailoring to refined classic outerwear—how confidence turns any style into luxury</p>
+        </div>
+      </div>
+
+      <div class="presets-grid" id="presets-grid">
+        <!-- Injected via JavaScript -->
+      </div>
+    </section>
+
+    <!-- VIEW 5: HABIT OF WEALTH AUDIT -->
+    <section id="wardrobe-cleanup" class="view-section">
+      <div class="section-header">
+        <div>
+          <h3 class="section-title">Habit of Wealth & Mental Sovereignty Audit</h3>
+          <p class="section-subtitle">True wealth is a habit of discipline, capital allocation, emotional security, and non-reactivity.</p>
+        </div>
+      </div>
+
+      <div class="cleanup-grid">
+        <div class="checklist-container">
+          <div class="checklist-group">
+            <h4 class="checklist-group-title">1. Capital Stewardship & Asset Habits</h4>
+            <label class="check-item">
+              <input type="checkbox" checked class="clean-check" data-points="15">
+              <div>
+                <div class="check-label-title">Prioritize Asset Equity Over Display Spending</div>
+                <div class="check-label-desc">Allocate monthly income to equity assets and emergency capital reserves before lifestyle inflation.</div>
+              </div>
+            </label>
+            <label class="check-item">
+              <input type="checkbox" checked class="clean-check" data-points="15">
+              <div>
+                <div class="check-label-title">Practice the 72-Hour Impulse Rule</div>
+                <div class="check-label-desc">Allow 72 hours of deliberation before making non-essential purchases to eliminate emotional spending.</div>
+              </div>
+            </label>
+          </div>
+
+          <div class="checklist-group">
+            <h4 class="checklist-group-title">2. Carriage & Room Presence Discipline</h4>
+            <label class="check-item">
+              <input type="checkbox" class="clean-check" data-points="20">
+              <div>
+                <div class="check-label-title">The Doorway Stillness Pause</div>
+                <div class="check-label-desc">Pause 2 seconds at the entrance of any room to drop shoulders, set posture, and scan with composure.</div>
+              </div>
+            </label>
+            <label class="check-item">
+              <input type="checkbox" class="clean-check" data-points="20">
+              <div>
+                <div class="check-label-title">Measured Vocal Pitch & 3-Second Silence</div>
+                <div class="check-label-desc">Pause 3 seconds before responding in high-stakes conversations to hold your ground with authority.</div>
+              </div>
+            </label>
+          </div>
+
+          <div class="checklist-group">
+            <h4 class="checklist-group-title">3. Authentic Style Conviction</h4>
+            <label class="check-item">
+              <input type="checkbox" checked class="clean-check" data-points="15">
+              <div>
+                <div class="check-label-title">Wear What Elevates YOUR Spirit</div>
+                <div class="check-label-desc">Dress for your own pride and self-respect—whether bold or understated—with zero need for external validation.</div>
+              </div>
+            </label>
+            <label class="check-item">
+              <input type="checkbox" class="clean-check" data-points="15">
+              <div>
+                <div class="check-label-title">Bespoke Tailoring Fit Standard</div>
+                <div class="check-label-desc">Ensure every garment fits your shoulders, chest, and hem precisely regardless of brand label.</div>
+              </div>
+            </label>
+          </div>
+        </div>
+
+        <div style="display: flex; flex-direction: column; gap: 24px;">
+          <div class="analysis-results-card">
+            <h4 style="font-family: var(--font-serif); font-size: 1.6rem; color: var(--accent-gold-bright); margin-bottom: 8px;">Mental Habitus Score</h4>
+            <p style="color: var(--text-secondary); font-size: 0.9rem; margin-bottom: 20px;">
+              Your habit completion score reflects your alignment with the internal discipline and baseline security of true wealth.
+            </p>
+            <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px;">
+              <span style="font-size: 0.9rem; color: var(--text-secondary);">Habit Discipline Level:</span>
+              <strong style="font-size: 1.4rem; color: var(--accent-gold);" id="cleanup-progress-num">65%</strong>
+            </div>
+            <div class="progress-bar-bg" style="height: 10px; margin-bottom: 24px;">
+              <div class="progress-bar-fill" id="cleanup-progress-bar" style="width: 65%;"></div>
+            </div>
+
+            <div style="background: var(--bg-surface); padding: 18px; border-radius: var(--radius-md); border: 1px solid var(--border-subtle);">
+              <h5 style="color: var(--text-primary); font-size: 0.95rem; margin-bottom: 6px;">💡 Habitus Core Maxim</h5>
+              <p style="color: var(--text-secondary); font-size: 0.85rem;">
+                "Dressing like money is easy. Building the internal security, emotional discipline, and asset habits of true wealth is what creates distinction."
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 6: SIGNATURE CURATOR -->
+    <section id="capsule-builder" class="view-section">
+      <!-- TOP HEADER & CURATOR OPTIONS -->
+      <div class="section-header" style="display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 16px; margin-bottom: 20px;">
+        <div>
+          <h3 class="section-title">Personal Signature Wardrobe Curator</h3>
+          <p class="section-subtitle">Curate your personal 12 foundation pieces—items that reflect your unique pride, heritage, and style authority.</p>
+        </div>
+        <div style="font-size: 0.95rem; color: var(--accent-gold); font-weight: 700; background: var(--bg-surface); padding: 8px 16px; border-radius: var(--radius-sm); border: 1px solid var(--border-gold);">
+          Selected: <span id="capsule-count-num">6</span> / 12 Items
+        </div>
+      </div>
+
+      <!-- TOP COLLECTION FILTER OPTIONS -->
+      <div class="codex-filter-bar" style="margin-bottom: 28px;" id="capsule-filter-bar">
+        <button class="capsule-filter-pill active" data-gender="all">✨ All Essentials</button>
+        <button class="capsule-filter-pill" data-gender="women">💃 Womenswear Collection</button>
+        <button class="capsule-filter-pill" data-gender="men">🕺 Menswear Collection</button>
+      </div>
+
+      <!-- 3-COLUMN ROW GRID -->
+      <div class="capsule-grid" id="capsule-grid">
+        <!-- Injected via JavaScript -->
+      </div>
+    </section>
+
+    <!-- VIEW 7: TASTE MATRIX -->
+    <section id="taste-matrix" class="view-section">
+      <div class="section-header">
+        <div>
+          <h3 class="section-title">Habitus Sociological Taste Matrix</h3>
+          <p class="section-subtitle">Track your mastery across the 5 canonical dimensions of sociology, economics, consumption, and performance.</p>
+        </div>
+      </div>
+
+      <div class="matrix-container">
+        <div class="radar-wrapper">
+          <canvas id="radarCanvas" width="340" height="320"></canvas>
+        </div>
+
+        <div class="sliders-wrapper">
+          <div class="slider-group">
+            <div class="slider-header">
+              <span class="slider-title">1. Bourdieu: Embodied Habitus & Capital</span>
+              <span class="slider-val" id="val-deportment">85 / 100</span>
+            </div>
+            <input type="range" class="matrix-slider" data-pillar="deportment" min="0" max="100" value="85">
+          </div>
+
+          <div class="slider-group">
+            <div class="slider-header">
+              <span class="slider-title">2. Veblen: Pecuniary Restraint & Unbranding</span>
+              <span class="slider-val" id="val-sartorial">92 / 100</span>
+            </div>
+            <input type="range" class="matrix-slider" data-pillar="sartorial" min="0" max="100" value="92">
+          </div>
+
+          <div class="slider-group">
+            <div class="slider-header">
+              <span class="slider-title">3. Goffman: Front-Stage Expressive Control</span>
+              <span class="slider-val" id="val-privacy">88 / 100</span>
+            </div>
+            <input type="range" class="matrix-slider" data-pillar="privacy" min="0" max="100" value="88">
+          </div>
+
+          <div class="slider-group">
+            <div class="slider-header">
+              <span class="slider-title">4. Douglas: Information Ritual Curation</span>
+              <span class="slider-val" id="val-speech">80 / 100</span>
+            </div>
+            <input type="range" class="matrix-slider" data-pillar="speech" min="0" max="100" value="80">
+          </div>
+
+          <div class="slider-group">
+            <div class="slider-header">
+              <span class="slider-title">5. Shipler: Baseline Security & Dignity</span>
+              <span class="slider-val" id="val-literacy">90 / 100</span>
+            </div>
+            <input type="range" class="matrix-slider" data-pillar="literacy" min="0" max="100" value="90">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 8: DEDICATED ACCOUNT SETTINGS PAGE VIEW -->
+    <section id="account-settings" class="view-section">
+      <div class="section-header">
+        <div>
+          <h3 class="section-title">⚙️ Account Settings & Member Profile</h3>
+          <p class="section-subtitle">Update your personal details, email credentials, password, and wardrobe curation preferences.</p>
+        </div>
+      </div>
+
+      <div style="display: grid; grid-template-columns: 1fr 340px; gap: 24px; align-items: start;">
+        <!-- Left Column: Form Settings -->
+        <div class="lesson-card" style="padding: 28px;">
+          <h4 style="font-family: var(--font-serif); font-size: 1.5rem; color: var(--accent-gold-bright); margin-bottom: 20px;">
+            Personal Profile & Credentials
+          </h4>
+
+          <div style="display: flex; flex-direction: column; gap: 18px; margin-bottom: 24px;">
+            <div>
+              <label style="display: block; font-size: 0.85rem; color: var(--text-secondary); margin-bottom: 6px; font-weight: 600;">Full Name / Preferred Title</label>
+              <input type="text" id="page-account-name" style="width: 100%; padding: 14px; background: var(--bg-surface); border: 1px solid var(--border-subtle); border-radius: var(--radius-md); color: var(--text-primary); font-family: var(--font-sans); font-size: 0.95rem;" placeholder="e.g. Marcus Vance or Sarah Vance">
+            </div>
+
+            <div>
+              <label style="display: block; font-size: 0.85rem; color: var(--text-secondary); margin-bottom: 6px; font-weight: 600;">Email Address</label>
+              <input type="email" id="page-account-email" style="width: 100%; padding: 14px; background: var(--bg-surface); border: 1px solid var(--border-subtle); border-radius: var(--radius-md); color: var(--text-primary); font-family: var(--font-sans); font-size: 0.95rem;" placeholder="member@example.com">
+            </div>
+
+            <div>
+              <label style="display: block; font-size: 0.85rem; color: var(--text-secondary); margin-bottom: 6px; font-weight: 600;">Change Password</label>
+              <input type="password" id="page-account-pass" style="width: 100%; padding: 14px; background: var(--bg-surface); border: 1px solid var(--border-subtle); border-radius: var(--radius-md); color: var(--text-primary); font-family: var(--font-sans); font-size: 0.95rem;" placeholder="•••••••• (Enter new password to change)">
+            </div>
+
+            <div>
+              <label style="display: block; font-size: 0.85rem; color: var(--text-secondary); margin-bottom: 8px; font-weight: 600;">Wardrobe & Signature Curation Preference</label>
+              <p style="font-size: 0.82rem; color: var(--text-muted); margin-bottom: 12px;">All 180 daily lessons remain universal. Select your default wardrobe collection:</p>
+              <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px;">
+                <button class="btn btn-outline page-gender-btn" data-gender="women" style="padding: 12px; font-size: 0.88rem; text-align: center;">
+                  💃 Womenswear
+                </button>
+                <button class="btn btn-outline page-gender-btn" data-gender="men" style="padding: 12px; font-size: 0.88rem; text-align: center;">
+                  🕺 Menswear
+                </button>
+                <button class="btn btn-outline page-gender-btn active" data-gender="universal" style="padding: 12px; font-size: 0.88rem; text-align: center;">
+                  ✨ Universal / All
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div style="display: flex; justify-content: space-between; align-items: center; pt-4;">
+            <button class="btn btn-outline" id="btn-page-signout" style="color: #FF5252; border-color: rgba(255,82,82,0.4); padding: 12px 20px;">
+              🚪 Sign Out of Account
+            </button>
+            <button class="btn btn-gold" id="btn-page-save-account" style="padding: 14px 28px; font-size: 1rem;">
+              ✓ Save Account Settings
+            </button>
+          </div>
+        </div>
+
+        <!-- Right Column: Stats & Status -->
+        <div style="display: flex; flex-direction: column; gap: 20px;">
+          <div class="lesson-card" style="padding: 24px;">
+            <h4 style="font-family: var(--font-serif); font-size: 1.3rem; color: var(--accent-gold); margin-bottom: 16px;">
+              📊 Member Journey Stats
+            </h4>
+            <div style="display: flex; flex-direction: column; gap: 14px;">
+              <div style="background: var(--bg-surface); padding: 14px; border-radius: var(--radius-sm); border: 1px solid var(--border-subtle); display: flex; justify-content: space-between; align-items: center;">
+                <span style="color: var(--text-secondary); font-size: 0.88rem;">180-Day Progress:</span>
+                <strong style="color: var(--text-primary); font-size: 1.1rem;" id="page-stat-days">0 / 180 Days</strong>
+              </div>
+              <div style="background: var(--bg-surface); padding: 14px; border-radius: var(--radius-sm); border: 1px solid var(--border-subtle); display: flex; justify-content: space-between; align-items: center;">
+                <span style="color: var(--text-secondary); font-size: 0.88rem;">Current Streak:</span>
+                <strong style="color: var(--accent-gold-bright); font-size: 1.1rem;" id="page-stat-streak">1 Day Streak</strong>
+              </div>
+              <div style="background: var(--bg-surface); padding: 14px; border-radius: var(--radius-sm); border: 1px solid var(--border-subtle); display: flex; justify-content: space-between; align-items: center;">
+                <span style="color: var(--text-secondary); font-size: 0.88rem;">Member Since:</span>
+                <strong style="color: #4EFEAA; font-size: 1.0rem;" id="page-stat-joined">Today</strong>
+              </div>
+            </div>
+          </div>
+
+          <div class="lesson-card" style="padding: 20px; border-left: 3px solid var(--accent-gold);">
+            <h5 style="color: var(--text-primary); font-size: 0.95rem; margin-bottom: 6px;">🔒 Data Privacy Guarantee</h5>
+            <p style="color: var(--text-secondary); font-size: 0.85rem; line-height: 1.5;">
+              Your profile details, journal reflections, and habit progress are stored securely in your browser's private local storage.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- EXPANDED LESSON MODAL -->
+  <div class="modal-backdrop" id="modal-expanded-lesson">
+    <div class="expanded-modal-card">
+      <button class="modal-close" id="btn-close-expanded">&times;</button>
+      <div id="expanded-lesson-content">
+        <!-- Dynamically injected via JavaScript -->
+      </div>
+    </div>
+  </div>
+
+  <!-- REFLECTIVE JOURNAL MODAL -->
+  <div class="modal-backdrop" id="modal-journal">
+    <div class="modal-card">
+      <button class="modal-close" id="btn-close-journal">&times;</button>
+      <h3 style="font-family: var(--font-serif); font-size: 1.8rem; margin-bottom: 8px; color: var(--accent-gold-bright);">
+        Daily Habitus Reflection & Mark Off
+      </h3>
+      <p style="color: var(--text-secondary); font-size: 0.9rem; margin-bottom: 20px;" id="journal-prompt-text">
+        In what situations do you feel the urge to prove your status or intelligence to others, and why?
+      </p>
+
+      <textarea id="journal-input" style="width: 100%; height: 140px; background: var(--bg-surface); border: 1px solid var(--border-subtle); border-radius: var(--radius-md); padding: 14px; color: var(--text-primary); font-family: var(--font-sans); resize: none; margin-bottom: 20px;" placeholder="Record your private reflections on building the habit of wealth..."></textarea>
+
+      <div style="display: flex; justify-content: flex-end; gap: 12px;">
+        <button class="btn btn-outline" id="btn-cancel-journal">Cancel</button>
+        <button class="btn btn-gold" id="btn-save-journal">✓ Complete & Mark Off Day</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
